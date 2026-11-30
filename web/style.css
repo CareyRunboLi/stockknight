@@ -132,26 +132,13 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
 
 /* Home */
-.hero {
-  display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; margin: 4px 0 24px; padding: 32px 36px;
-  border-radius: 20px; border: 1px solid var(--line); position: relative; overflow: hidden;
-  background:
-    radial-gradient(circle at 85% 40%, rgb(214 168 60 / 0.28), transparent 55%),
-    radial-gradient(circle at 0% 100%, rgb(124 139 153 / 0.18), transparent 50%),
-    var(--surface);
-}
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; margin: 12px 0 32px; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
 .hero h1 { font-family: var(--font-display); font-size: clamp(32px, 4.8vw, 54px); line-height: 1.05; margin: 0 0 16px; font-weight: 600; text-wrap: balance; }
 .hero h1 em { font-style: italic; color: var(--accent); display: block; }
 .lede { color: var(--muted); font-size: 17px; max-width: 56ch; margin: 0; }
-.hero-points { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-points li {
-  padding: 5px 12px; border-radius: 999px; font-size: 13.5px; color: var(--muted);
-  background: var(--bg); border: 1px solid var(--line);
-}
-.hero-points b { color: var(--text); font-weight: 650; }
-.hero-art { max-width: 340px; width: 100%; justify-self: center; filter: drop-shadow(0 14px 28px rgb(20 20 30 / 0.18)); }
-.hero-art svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hero-art { max-width: 320px; width: 100%; justify-self: center; }
+.hero-art svg { width: 100%; height: auto; display: block; overflow: hidden; }
 
 /* The hero combination (heroArt and heroPlay in app.js): a gloved hand lifts the bishop from the
    reserve and drops it on c5 with check; the c6 pawn takes it; the rook mates on e6. The motion
@@ -558,26 +545,17 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
   .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr; }
   .hero-art { max-width: 240px; order: -1; }
-  .hero { padding: 24px; }
   .board-col { max-width: 640px; }
 }
 @media (max-width: 520px) {
   .topbar { gap: 8px; }
   .brand-name { display: none; }
   .nav a { padding: 6px 8px; }
-  /* On a phone the hero is a short header, so Play sits on the first screen. */
-  /* On a phone the combination plays above a short headline, and Play stays near the top. */
-  .hero {
-    grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "eyebrow" "title" "points";
-    row-gap: 0; margin: 0 0 14px; padding: 18px 16px 16px; border-radius: 16px; align-items: start;
-  }
-  .hero-text { display: contents; }
-  .hero .eyebrow { grid-area: eyebrow; margin-top: 14px; }
-  .hero h1 { grid-area: title; font-size: 27px; margin: 0; }
-  .hero-art { grid-area: art; max-width: 230px; justify-self: center; margin-top: 18px; }
-  .hero .lede { display: none; }
-  .hero-points { grid-area: points; margin-top: 12px; gap: 6px; }
-  .hero-points li { font-size: 12.5px; padding: 4px 10px; }
+  /* On a phone the combination sits above a short headline and the description. */
+  .hero { gap: 10px; margin: 0 0 18px; }
+  .hero-art { max-width: 210px; }
+  .hero h1 { font-size: 26px; margin: 0 0 8px; }
+  .hero .lede { font-size: 15px; }
   .eyebrow { margin-bottom: 4px; }
   .play-main { padding: 16px 18px; }
   .play-main .mode-title { font-size: 24px; }
@@ -809,22 +787,3 @@ body.dropping .drop-hint { display: grid; }
   .sq.dropped .piece, .sq.dropped::after, .res.usable .piece, .mode-card:hover .mode-icon .piece { animation: none; }
 }
 
-/* Home, kept to the essentials: the headline and the combination, Play, and one row of small tiles.
-   A tile's longer description is its tooltip (title). */
-.modes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.mode-card:not(.play-main) { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 14px 8px; box-shadow: none; }
-.mode-card:not(.play-main) .mode-sub { display: none; }
-.mode-card:not(.play-main) .mode-title { font-size: 14.5px; }
-.mode-card .new-tag { display: block; width: fit-content; margin: 4px auto 0; }
-.hero { padding: 28px 36px; }
-.hero h1 { margin-bottom: 12px; }
-@media (max-width: 900px) { .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 520px) {
-  .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .mode-card:not(.play-main) { padding: 10px 4px; align-items: center; }
-  .mode-card:not(.play-main) .mode-title { font-size: 13px; }
-  .hero { grid-template-areas: "art" "title" "lede"; padding: 14px 16px 16px; }
-  .hero-art { max-width: 210px; margin-top: 12px; }
-  .hero h1 { margin-top: 10px; font-size: 26px; }
-  .hero .lede { display: block; grid-area: lede; margin-top: 8px; font-size: 14.5px; }
-}
