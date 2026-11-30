@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maki · drop chess</title>
-  <meta name="description" content="Maki is chess on a 6×6 board where you keep pieces in reserve and drop them onto any empty square. Play the Stockhorse engine or a friend, learn as you play, and review every game.">
+  <meta name="description" content="Maki uses all pieces in chess, but on a 6×6 board. Both sides start with two pawns, a rook and a bishop in reserve. On any turn, instead of moving, you can drop one onto any empty square. Have fun!">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
@@ -35,7 +35,7 @@
       <div class="hero">
         <div class="hero-text">
           <h1>Keep pieces in your pocket. <em>Drop them anywhere.</em></h1>
-          <p class="lede">Maki is chess on a 6×6 board. Instead of moving, you can drop a piece from your reserve onto any empty square.</p>
+          <p class="lede">Maki uses all pieces in chess, but on a 6×6 board. Both sides start with two pawns, a rook and a bishop in reserve. On any turn, instead of moving, you can drop one onto any empty square. Have fun!</p>
         </div>
         <div class="hero-art" id="heroArt" aria-hidden="true"></div>
       </div>
@@ -46,33 +46,33 @@
           <span class="mode-icon" data-piece="N"></span>
           <span class="play-main-text">
             <span class="mode-title">Play Stockhorse</span>
-            <span class="mode-sub">Drop in against the engine, at the strength you choose</span>
+            <span class="mode-sub">The engine, at the strength you choose</span>
           </span>
           <span class="play-main-go" aria-hidden="true">→</span>
         </button>
-        <button class="mode-card" title="A real game: drops and every rule explained as they come up" data-mode="learn" id="learnCard">
+        <button class="mode-card" data-mode="learn" id="learnCard">
           <span class="mode-icon" data-piece="P"></span>
-          <span><span class="mode-title">Learn <span class="new-tag" id="learnNew" hidden>Start here</span></span><span class="mode-sub">A real game: drops and every rule explained as they come up</span></span>
+          <span><span class="mode-title">Learn by playing <span class="new-tag" id="learnNew" hidden>New? Start here</span></span><span class="mode-sub">A real game, rules explained as they come up</span></span>
         </button>
-        <button class="mode-card" title="A friend beside you, a reserve each" data-mode="local">
+        <button class="mode-card" data-mode="local">
           <span class="mode-icon" data-piece="Q"></span>
-          <span><span class="mode-title">Pass and play</span><span class="mode-sub">A friend beside you, a reserve each</span></span>
+          <span><span class="mode-title">Pass and play</span><span class="mode-sub">A friend beside you</span></span>
         </button>
-        <button class="mode-card" title="A friend by link, or a quick pairing" data-mode="online" id="onlineCard">
+        <button class="mode-card" data-mode="online" id="onlineCard">
           <span class="mode-icon" data-piece="K"></span>
           <span><span class="mode-title">Play online</span><span class="mode-sub" id="onlineSub">A friend by link, or a quick pairing</span></span>
         </button>
-        <button class="mode-card" title="Openings, drop tactics and endgames" data-mode="train">
+        <button class="mode-card" data-mode="train">
           <span class="mode-icon" data-piece="R"></span>
-          <span><span class="mode-title">Train</span><span class="mode-sub">Openings, drop tactics and endgames</span></span>
+          <span><span class="mode-title">Train</span><span class="mode-sub">Openings, tactics and endgames</span></span>
         </button>
-        <button class="mode-card" title="Set up a position, see the best moves and drops" data-mode="analysis">
+        <button class="mode-card" data-mode="analysis">
           <span class="mode-icon" data-piece="B"></span>
-          <span><span class="mode-title">Analysis</span><span class="mode-sub">Set up a position, see the best moves and drops</span></span>
+          <span><span class="mode-title">Analysis board</span><span class="mode-sub">Set up a position, see the best lines</span></span>
         </button>
-        <button class="mode-card" title="Accuracy, blunders and the drops you missed" data-mode="review">
+        <button class="mode-card" data-mode="review">
           <span class="mode-icon" data-piece="N"></span>
-          <span><span class="mode-title">Review</span><span class="mode-sub">Accuracy, blunders and the drops you missed</span></span>
+          <span><span class="mode-title">Review a game</span><span class="mode-sub">Accuracy, blunders and better moves</span></span>
         </button>
       </div>
 
