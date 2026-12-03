@@ -64,6 +64,16 @@
     return `<span class="badge ${cls} ${extra}" title="${c.label}">${c.symbol}</span>`;
   }
 
+  // Titled players: "S Jiang" (any case, spacing or punctuation, or cut short to "S Jian")
+  // gets a GM tag before the name and the brilliant sign as avatar.
+  const isGM = name => {
+    const k = String(name || '').replace(/\s*\(you\)$/i, '').toLowerCase().replace(/[^a-z]/g, '');
+    return k.length >= 5 && 'sjiang'.startsWith(k);
+  };
+  const nameHtml = name => (isGM(name) ? '<span class="title-tag" title="Grandmaster">GM</span>' : '') + esc(name);
+  const avatarHtml = (name, piece, color) =>
+    `<div class="avatar${isGM(name) ? ' gm' : ''}">${isGM(name) ? badgeHtml('brilliant') : pieceSvg(piece, colorKey(color))}</div>`;
+
   function resultText(result) {
     if (!result) return '';
     if (!result.winner) {
@@ -841,8 +851,8 @@
       }).join('');
       const eloMatch = /^Stockhorse (\d+)$/.exec(name);
       const avatarPiece = eloMatch ? bandFor(+eloMatch[1]).piece : 'N';
-      return `<div class="avatar">${pieceSvg(avatarPiece, colorKey(color))}</div>
-        <div><div class="pname">${esc(name)}${thinking}</div><div class="psub">${sub}</div></div>
+      return `${avatarHtml(name, avatarPiece, color)}
+        <div><div class="pname">${nameHtml(name)}${thinking}</div><div class="psub">${sub}</div></div>
         <div class="reserve">${res}</div>${clock}`;
     },
 
@@ -1585,8 +1595,8 @@
         return `<button class="${cls}" data-type="${t}" title="${n} ${window.Pieces.NAMES[LETTERS[t]]}${n === 1 ? '' : 's'} in reserve"${usable ? '' : ' tabindex="-1"'}>
           ${pieceSvg(LETTERS[t], colorKey(color))}${n > 1 ? `<span class="count">${n}</span>` : ''}</button>`;
       }).join('');
-      return `<div class="avatar">${pieceSvg('N', colorKey(color))}</div>
-        <div><div class="pname">${esc(name)}</div><div class="psub">${colorName(color)}${acc !== null ? ` · accuracy ${acc.toFixed(1)}` : ''}</div></div>
+      return `${avatarHtml(name, 'N', color)}
+        <div><div class="pname">${nameHtml(name)}</div><div class="psub">${colorName(color)}${acc !== null ? ` · accuracy ${acc.toFixed(1)}` : ''}</div></div>
         <div class="reserve">${res}</div>`;
     },
 
@@ -2927,7 +2937,7 @@
     $('#liveGamesWrap').hidden = true;
     if (f.lobby && !openGamesUnsub) {
       openGamesUnsub = backend.lobby(({ open, live }) => {
-        const by = r => (r.name ? ` · ${esc(r.name)}` : '');
+        const by = r => (r.name ? ` · ${nameHtml(r.name)}` : '');
         const tc = r => (backend.features.clocks ? ` · ${esc(tcLabel(r.tc))}` : '') + (r.custom ? ' · set-up position' : '');
         $('#openGames').innerHTML = open.length
           ? open.map(r => `<li><button type="button" class="btn" data-join="${esc(r.id)}">${r.mine ? 'Back to your game' : `Play as ${r.open === 'w' ? 'White' : 'Black'}`}
@@ -2935,7 +2945,7 @@
           : '<li class="muted">No open challenges right now. Use Quick pairing and others will see yours here.</li>';
         $('#liveGamesWrap').hidden = !live.length;
         $('#liveGames').innerHTML = live.map(r => {
-          const names = `${esc((r.names && r.names.w) || 'White')} vs ${esc((r.names && r.names.b) || 'Black')}`;
+          const names = `${nameHtml((r.names && r.names.w) || 'White')} vs ${nameHtml((r.names && r.names.b) || 'Black')}`;
           return `<li><button type="button" class="btn" data-join="${esc(r.id)}">${r.mine ? 'Back to your game: ' : ''}${names}
             <span class="muted">${tc(r)} · move ${Math.ceil((r.moves + 1) / 2)}${r.watchers ? ` · ${r.watchers} watching` : ''}</span></button></li>`;
         }).join('');
